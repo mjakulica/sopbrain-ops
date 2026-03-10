@@ -1,0 +1,45 @@
+[tool.poetry]
+name = "sopbrain-ops-backend"
+version = "0.1.0"
+description = "SOPBrain Ops Backend API"
+authors = ["SOPBrain <dev@sopbrain.ops>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.135.1"
+uvicorn = {extras = ["standard"], version = "^0.41.0"}
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.48"}
+asyncpg = "^0.31.0"
+alembic = "^1.18.4"
+python-jose = {extras = ["cryptography"], version = "^3.5.0"}
+python-dotenv = "^1.2.2"
+pydantic = {extras = ["email"], version = "^2.12.5"}
+pydantic-settings = "^2.13.1"
+python-multipart = "^0.0.22"
+pgvector = "^0.4.2"
+bcrypt = "^5.0.0"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.0.2"
+pytest-asyncio = "^1.3.0"
+httpx = "^0.28.1"
+aiosqlite = "^0.22.1"
+ruff = "^0.15.5"
+
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
